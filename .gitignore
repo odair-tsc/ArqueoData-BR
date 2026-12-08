@@ -1,2 +1,4 @@
 .venv/
-data/raw/municipios/BR_Municipios_2025.shp
+data/raw/municipios/
+data/processed/municipios_processados.geojson
+
