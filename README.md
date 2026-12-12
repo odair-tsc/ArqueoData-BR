@@ -10,7 +10,7 @@ O objetivo é disponibilizar uma base tratada e documentada que possa ser reutil
 
 ## Dashboard
 
-- [ArqueoData-BR](https://odair-tsc.github.io/)
+- [ArqueoData-BR](https://odair-tsc.github.io/ArqueoData-BR/)
 
 
 ## Objetivos
