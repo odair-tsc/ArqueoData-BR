@@ -1,4 +1,5 @@
 .venv/
 data/raw/municipios/
 data/processed/municipios_processados.geojson
+data/processed/sitios_corumba.csv
 
