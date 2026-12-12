@@ -134,7 +134,7 @@
 
   async function start() {
     try {
-      const response = await fetch('./data/sitios_ms.json');
+      const response = await fetch('./dashboard/data/sitios_ms.json');
       if (!response.ok) throw new Error('Falha ao carregar os dados');
       state.all = await response.json();
       options(el.classification, state.all.map((r) => r.classificacao));
