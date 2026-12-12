@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="description" content="Sítios arqueológicos registrados em Mato Grosso do Sul.">
+  <title>ArqueoData BR | Mato Grosso do Sul</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="dashboard/styles.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="dashboard/app.js" defer></script>
+</head>
+
+<body>
+  <div class="page">
+    <header class="header">
+      <a class="brand" href="./">ArqueoData BR</a>
+      <span class="header-context">Patrimônio arqueológico <span>·</span> Mato Grosso do Sul</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">PAINEL DE CONSULTA</p>
+          <h1>Sítios arqueológicos em Mato Grosso do Sul</h1>
+          <p class="intro-copy">Registros do IPHAN relacionados aos municípios do estado.</p>
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="Resumo dos registros">
+        <article class="metric"><span>Sítios registrados</span><strong id="metric-sites">—</strong></article>
+        <article class="metric"><span>Municípios</span><strong id="metric-cities">—</strong></article>
+        <article class="metric"><span>Com classificação</span><strong id="metric-classified">—</strong></article>
+        <article class="metric"><span>Período de cadastro</span><strong id="metric-period">—</strong></article>
+      </section>
+
+      <section class="filters" aria-label="Filtros">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search-input" type="search"
+            placeholder="Buscar sítio, município ou código" autocomplete="off"></label>
+        <label><span class="sr-only">Classificação</span><select id="class-filter">
+            <option value="">Todas as classificações</option>
+          </select></label>
+        <label><span class="sr-only">Município</span><select id="city-filter">
+            <option value="">Todos os municípios</option>
+          </select></label>
+        <button id="clear-filters" type="button">Limpar filtros</button>
+      </section>
+
+      <section class="main-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Mapa dos registros</h2>
+              <p id="map-caption">Localização dos sítios com coordenadas</p>
+            </div><span id="map-count" class="result-count">—</span>
+          </div>
+          <div class="map-frame">
+            <div id="map" role="region" aria-label="Mapa dos sítios arqueológicos do Mato Grosso do Sul"></div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Municípios com mais registros</h2>
+              <p>Os dez primeiros no recorte atual</p>
+            </div>
+          </div>
+          <div id="city-chart" class="chart"></div>
+        </article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Lista de sítios</h2>
+              <p id="table-caption">Selecione um registro para localizá-lo no mapa</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Sítio</th>
+                  <th scope="col">Município</th>
+                  <th scope="col">Classificação</th>
+                  <th scope="col">Cadastro</th>
+                </tr>
+              </thead>
+              <tbody id="site-rows"></tbody>
+            </table>
+          </div>
+          <div class="pagination"><span id="page-caption"></span>
+            <div><button id="previous-page" type="button" aria-label="Página anterior">‹</button><button id="next-page"
+                type="button" aria-label="Próxima página">›</button></div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Classificação</h2>
+              <p>Distribuição dos registros</p>
+            </div>
+          </div>
+          <div id="classification-chart" class="chart"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer"><span>Fontes: IPHAN · IBGE</span><span>SIRGAS 2000 · EPSG:4674</span></footer>
+  </div>
+</body>
+
+</html>
